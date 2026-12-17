@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What's In My Fridge?</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff8f0;
+      color: #382b26;
+    }
+
+    header {
+      padding: 25px;
+      text-align: center;
+      background: #f5d9c9;
+    }
+
+    h1 {
+      font-size: 34px;
+    }
+
+    nav {
+      padding: 15px;
+      text-align: center;
+      background: white;
+    }
+
+    nav a {
+      margin: 12px;
+      color: #754d3d;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 45px 20px;
+    }
+
+    input {
+      padding: 13px;
+      border: 1px solid #d8b9a8;
+      border-radius: 10px;
+      width: 220px;
+    }
+
+    button {
+      padding: 13px 18px;
+      border: none;
+      border-radius: 10px;
+      background: #bd8065;
+      color: white;
+      cursor: pointer;
+    }
+
+    .recipes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      width: 240px;
+      box-shadow: 0 3px 12px #00000012;
+    }
+
+    .card h3 {
+      color: #9b6048;
+    }
+
+    section {
+      text-align: center;
+      padding: 20px;
+    }
+
+    #results {
+      margin: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>What's In My Fridge?</h1>
+    <p>Find something delicious to make!</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#recipes">Recipes</a>
+    <a href="#shopping">Shopping List</a>
+  </nav>
+
+  <section class="hero" id="home">
+    <h2>What's in your fridge?</h2>
+    <p>Enter your ingredients and discover recipes.</p>
+
+    <input id="ingredients"
+      placeholder="e.g. chicken, cheese, pasta">
+
+    <button onclick="findRecipes()">Find Recipes</button>
+
+    <div id="results"></div>
+  </section>
+
+  <section id="recipes">
+    <h2>Trending Recipes</h2>
+
+    <div class="recipes">
+
+      <div class="card">
+        <h3>Creamy Buldak Noodles</h3>
+        <p>Spicy, creamy and delicious Korean noodles.</p>
+        <button onclick="addShopping('Noodles')">
+          Add to list
+        </button>
+      </div>
+
+      <div class="card">
+        <h3>Chicken Caesar Salad</h3>
+        <p>Crispy chicken with fresh lettuce and dressing.</p>
+        <button onclick="addShopping('Chicken')">
+          Add to list
+        </button>
+      </div>
+
+      <div class="card">
+        <h3>Smash Burgers</h3>
+        <p>Juicy burgers with cheese and crispy edges.</p>
+        <button onclick="addShopping('Burger buns')">
+          Add to list
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="shopping">
+    <h2>My Shopping List</h2>
+    <ul id="shoppingList"></ul>
+  </section>
+
+  <script>
+    function findRecipes() {
+      const ingredients =
+        document.getElementById("ingredients").value;
+
+      const results =
+        document.getElementById("results");
+
+      if (!ingredients.trim()) {
+        results.innerText = "Please enter some ingredients!";
+        return;
+      }
+
+      results.innerText =
+        "Great! Your ingredients: " + ingredients +
+        ". Explore our trending recipes below!";
+    }
+
+    function addShopping(item) {
+      const list =
+        document.getElementById("shoppingList");
+
+      const li = document.createElement("li");
+      li.innerText = item;
+      list.appendChild(li);
+    }
+  </script>
+
+</body>
+</html>
